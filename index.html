@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReadLog - 독서 기록 및 문학 감상 플랫폼</title>
+    <!-- 폰트: Pretendard -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- 아이콘: Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 네비게이션 바 -->
+        <nav id="navbar" class="hidden">
+            <div class="nav-container">
+                <div class="logo">
+                    <i data-lucide="book-open" class="text-accent"></i>
+                    <span>ReadLog</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" data-view="library" class="nav-item active">내 서재</a>
+                    <a href="#" data-view="search" class="nav-item">책 검색</a>
+                    <a href="#" data-view="stats" class="nav-item">통계</a>
+                    <button id="logoutBtn" class="btn btn-outline btn-sm">로그아웃</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 메인 콘텐츠 영역 -->
+        <main id="main-content">
+            
+            <!-- 로그인/회원가입 뷰 -->
+            <section id="auth-view" class="view active">
+                <div class="auth-container glass-panel">
+                    <div class="auth-header">
+                        <i data-lucide="book-marked" class="auth-icon text-accent"></i>
+                        <h2>ReadLog</h2>
+                        <p>당신의 독서 여정을 기록하세요</p>
+                    </div>
+                    <form id="auth-form">
+                        <div class="input-group">
+                            <label for="email">이메일</label>
+                            <input type="email" id="email" required placeholder="example@readlog.com">
+                        </div>
+                        <div class="input-group">
+                            <label for="password">비밀번호</label>
+                            <input type="password" id="password" required placeholder="••••••••">
+                        </div>
+                        <div class="input-group hidden" id="passwordConfirmGroup">
+                            <label for="passwordConfirm">비밀번호 확인</label>
+                            <input type="password" id="passwordConfirm" placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full" id="authSubmitBtn">로그인</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p id="auth-toggle-text">계정이 없으신가요? <a href="#" id="auth-toggle-btn">회원가입</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 서재 뷰 -->
+            <section id="library-view" class="view">
+                <header class="view-header">
+                    <h2>내 서재</h2>
+                    <p>나만의 문학 공간입니다.</p>
+                </header>
+                <div class="tabs">
+                    <button class="tab-btn active" data-status="all">전체</button>
+                    <button class="tab-btn" data-status="reading">읽는 중</button>
+                    <button class="tab-btn" data-status="completed">완독</button>
+                    <button class="tab-btn" data-status="planned">읽을 예정</button>
+                </div>
+                <div class="book-grid" id="library-grid">
+                    <!-- 도서 카드가 동적으로 렌더링됨 -->
+                </div>
+            </section>
+
+            <!-- 도서 검색 뷰 -->
+            <section id="search-view" class="view">
+                <header class="view-header">
+                    <h2>책 검색</h2>
+                    <p>새로운 영감을 줄 책을 찾아보세요.</p>
+                </header>
+                <div class="search-container">
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="searchInput" placeholder="책 제목, 저자를 검색하세요">
+                        <button id="searchBtn" class="btn btn-primary">검색</button>
+                    </div>
+                </div>
+                <div class="book-grid" id="search-results">
+                    <!-- 검색 결과 카드가 동적으로 렌더링됨 -->
+                </div>
+            </section>
+
+            <!-- 도서 상세/기록 뷰 -->
+            <section id="book-detail-view" class="view">
+                <button class="btn btn-ghost mb-4" id="backToLibraryBtn">
+                    <i data-lucide="arrow-left"></i> 서재로 돌아가기
+                </button>
+                <div class="detail-container">
+                    <!-- 상세 정보 동적 렌더링 -->
+                </div>
+            </section>
+
+            <!-- 통계 뷰 -->
+            <section id="stats-view" class="view">
+                <header class="view-header">
+                    <h2>독서 통계</h2>
+                    <p>당신의 독서 발자취를 확인하세요.</p>
+                </header>
+                <div class="stats-grid">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon"><i data-lucide="book-open"></i></div>
+                        <div class="stat-info">
+                            <h3>총 독서 권수</h3>
+                            <p id="stat-total-books">0권</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon"><i data-lucide="star"></i></div>
+                        <div class="stat-info">
+                            <h3>완독 도서</h3>
+                            <p id="stat-completed-books">0권</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- 모달 -->
+    <div id="modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <button class="modal-close" id="modalCloseBtn"><i data-lucide="x"></i></button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
